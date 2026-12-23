@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://your-username.github.io/flarevault/sitemap.xml
+Sitemap: https://adityawhitehat-hac.github.io/flarevault/sitemap.xml
