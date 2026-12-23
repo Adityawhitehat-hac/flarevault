@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlareVault | Indie Game Hub</title>
+  <meta name="description" content="FlareVault is a minimal indie game hub for prototypes, builds, and release notes. Explore projects, controls, and specs.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#12141a">
+  <link rel="canonical" href="https://your-username.github.io/flarevault/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FlareVault | Indie Game Hub">
+  <meta property="og:description" content="A minimal indie game hub for prototypes, builds, and release notes.">
+  <meta property="og:url" content="https://your-username.github.io/flarevault/">
+  <meta property="og:image" content="https://your-username.github.io/flarevault/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FlareVault | Indie Game Hub">
+  <meta name="twitter:description" content="A minimal indie game hub for prototypes, builds, and release notes.">
+  <meta name="twitter:image" content="https://your-username.github.io/flarevault/og-image.png">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%2312141a' width='32' height='32' rx='6'/%3E%3Cpath fill='%23ff7a59' d='M16 7l2.2 4.8 5.3.5-4 3.6 1.2 5.1L16 18.2 11.3 21l1.2-5.1-4-3.6 5.3-.5z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="FlareVault home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">FlareVault</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Indie experiments / playable builds</p>
+        <h1>Small games.<br><span class="accent">Sharp ideas.</span></h1>
+        <p class="hero-lead">FlareVault is a lightweight publishing hub for prototypes, jams, and archived releases. Built static for speed, longevity, and easy hosting on GitHub Pages.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Browse projects</a>
+        </div>
+        <ul class="hero-stats" aria-label="Hub highlights">
+          <li><span class="stat-num">1</span><span class="stat-label">Project archived</span></li>
+          <li><span class="stat-num">0</span><span class="stat-label">Dependencies</span></li>
+          <li><span class="stat-num">100%</span><span class="stat-label">Static</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="projects section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Catalog</p>
+            <h2 id="projects-title">Projects</h2>
+          </div>
+          <div class="toolbar">
+            <label class="search-label" for="search">
+              <span class="sr-only">Search projects</span>
+              <input id="search" class="search-input" type="search" placeholder="Search projects..." autocomplete="off" spellcheck="false">
+            </label>
+            <label class="filter-label" for="status-filter">
+              <span class="sr-only">Filter by status</span>
+              <select id="status-filter" class="filter-select">
+                <option value="all">All statuses</option>
+                <option value="released">Released</option>
+                <option value="prototype">Prototype</option>
+                <option value="archived">Archived</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="project-grid" id="project-grid">
+          <article class="project-card" data-title="Trench Flare" data-status="archived" data-tags="arcade survival web">
+            <div class="card-top">
+              <div class="card-badge-row">
+                <span class="badge badge-archived">Archived</span>
+                <span class="card-platform">Web / PC</span>
+              </div>
+              <div class="card-art">
+                <svg class="thumb" viewBox="0 0 640 360" role="img" aria-label="Trench Flare preview showing a flare over a dark trench skyline">
+                  <defs>
+                    <linearGradient id="tf-sky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1a1d24"/>
+                      <stop offset="100%" stop-color="#0d0f14"/>
+                    </linearGradient>
+                    <radialGradient id="tf-glow" cx="50%" cy="38%" r="28%">
+                      <stop offset="0%" stop-color="#ffd7a1" stop-opacity="0.95"/>
+                      <stop offset="35%" stop-color="#ff8a5c" stop-opacity="0.55"/>
+                      <stop offset="100%" stop-color="#ff7a59" stop-opacity="0"/>
+                    </radialGradient>
+                    <filter id="tf-grain">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise" seed="2"/>
+                      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.08 0" result="softNoise"/>
+                      <feBlend in="SourceGraphic" in2="softNoise" mode="multiply"/>
+                    </filter>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#tf-sky)"/>
+                  <g filter="url(#tf-grain)" opacity="0.35">
+                    <rect width="640" height="360" fill="transparent"/>
+                  </g>
+                  <ellipse cx="320" cy="138" rx="170" ry="120" fill="url(#tf-glow)"/>
+                  <path d="M320 58v34" stroke="#ffd9a8" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="320" cy="118" r="7" fill="#ffe6bf"/>
+                  <path d="M306 126l14 30 14-30" fill="none" stroke="#ffb088" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M0 250l48-18 36 10 52-28 44 16 58-34 42 18 40-10 58 24 52-20 56 16 54-26 40 14 60-8v148H0z" fill="#141820"/>
+                  <path d="M0 286l60-16 40 12 64-22 56 14 72-30 54 20 60-16 70 24 64-18 100 26v80H0z" fill="#0f131a"/>
+                  <path d="M0 320h640" stroke="#2a3140" stroke-width="2"/>
+                  <g fill="#232a36">
+                    <rect x="70" y="236" width="10" height="30"/>
+                    <rect x="214" y="224" width="10" height="42"/>
+                    <rect x="430" y="228" width="10" height="38"/>
+                    <rect x="548" y="238" width="10" height="28"/>
+                  </g>
+                  <g fill="#ffb07a" opacity="0.8">
+                    <rect x="120" y="292" width="4" height="4"/>
+                    <rect x="286" y="300" width="3" height="3"/>
+                    <rect x="350" y="296" width="3" height="3"/>
+                    <rect x="498" y="304" width="4" height="4"/>
+                  </g>
+                  <text x="32" y="332" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#efe6d8" letter-spacing="4">TRENCH FLARE</text>
+                  <text x="33" y="350" font-family="'Avenir Next', 'Trebuchet MS', sans-serif" font-size="11" fill="#a7a093" letter-spacing="3">ARCHIVED BUILD // SIGNAL UNDER FIRE</text>
+                </svg>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="card-genre">Arcade / Survival</p>
+              <h3 class="card-title">Trench Flare</h3>
+              <p class="card-desc">A tense, low-light survival prototype about holding the line with limited visibility and scarce resources. Preserved here as an archived build.</p>
+              <div class="card-meta">
+                <span>Build: v0.1.0</span>
+                <span>Updated: 2026</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-small btn-primary" data-details="trench-flare" aria-haspopup="dialog" aria-controls="details-drawer">Details &amp; controls</button>
+            </div>
+          </article>
+        </div>
+        <p class="empty-state" id="empty-state" hidden>No projects match your filter.</p>
+      </div>
+    </section>
+
+    <section class="about section section-tight" id="about">
+      <div class="container about-inner">
+        <div>
+          <p class="eyebrow">About this hub</p>
+          <h2>Built to last.</h2>
+        </div>
+        <p class="about-text">FlareVault is plain HTML, CSS, and a tiny bit of JS. No frameworks, no trackers, no heavy assets&mdash;so it loads fast, stays readable, and is easy to maintain on GitHub Pages.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> FlareVault. Built with plain HTML/CSS/JS.</p>
+      <div class="footer-links">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer" id="details-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-title">
+    <div class="drawer-backdrop" id="drawer-backdrop" tabindex="-1"></div>
+    <div class="drawer-panel" role="document">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow" id="drawer-status">Project</p>
+          <h2 id="drawer-title">Project details</h2>
+          <p class="drawer-sub" id="drawer-sub"></p>
+        </div>
+        <button class="icon-btn" id="drawer-close" aria-label="Close details">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-meta" id="drawer-meta"></div>
+        <div class="drawer-columns">
+          <div class="drawer-block">
+            <h3>Controls</h3>
+            <ul class="detail-list" id="drawer-controls"></ul>
+          </div>
+          <div class="drawer-block">
+            <h3>Specs</h3>
+            <ul class="detail-list" id="drawer-specs"></ul>
+          </div>
+        </div>
+        <div class="drawer-block">
+          <h3>Notes</h3>
+          <p class="drawer-notes" id="drawer-notes"></p>
+        </div>
+        <div class="drawer-links" id="drawer-links"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
