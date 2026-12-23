@@ -26,8 +26,10 @@
         ["Build", "v0.1.0 (archived)"],
         ["Engine", "Prototype build"]
       ],
-      notes: "Trench Flare is preserved as an archived prototype. The page keeps its controls and specs available for reference. Add store/source links here when a public build or repository is available.",
-      links: []
+      notes: "Play Trench Flare directly in your browser — no download or install required. Works with keyboard, mouse, or touch controls.",
+      links: [
+        { label: "Play", url: "games/trench-flare/" }
+      ]
     }
   };
 
@@ -132,12 +134,17 @@
 
     clearNode(linksEl);
     (project.links || []).forEach(function (link) {
-      if (!link || !link.url || link.url.indexOf("http") !== 0) return;
+      if (!link || !link.url) return;
+      var isExternal = link.url.indexOf("http://") === 0 || link.url.indexOf("https://") === 0;
+      var isRelative = link.url.indexOf("/") !== 0 && !isExternal;
+      if (!isExternal && !isRelative) return;
       var a = document.createElement("a");
       a.className = "btn btn-small btn-ghost";
       a.href = link.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
+      if (isExternal) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
       a.textContent = link.label;
       linksEl.appendChild(a);
     });

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Trench Flare - 2D Canvas Survival</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrapper">
+    <!-- Main Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- CRT / Mud Vignette Overlay -->
+    <div id="vignette-overlay"></div>
+
+    <!-- Heads-Up Display (HUD) -->
+    <header id="hud">
+      <div class="hud-group hud-left">
+        <div class="hud-box" id="health-box">
+          <span class="hud-label">VITALITY</span>
+          <div id="health-units" class="hud-units">
+            <span class="heart active" data-index="1">♥</span>
+            <span class="heart active" data-index="2">♥</span>
+            <span class="heart active" data-index="3">♥</span>
+          </div>
+        </div>
+        <div class="hud-box" id="flare-box">
+          <span class="hud-label">FLARES [SPACE]</span>
+          <div id="flare-units" class="hud-units">
+            <span class="flare-pip active">▲</span>
+            <span class="flare-pip active">▲</span>
+            <span class="flare-pip active">▲</span>
+          </div>
+          <span id="flare-count-text" class="hud-small">3/3</span>
+        </div>
+      </div>
+
+      <div class="hud-group hud-center">
+        <div id="alert-banner" class="hud-banner hidden">
+          <span id="alert-icon">⚠</span>
+          <span id="alert-text">INCOMING BARRAGE</span>
+        </div>
+      </div>
+
+      <div class="hud-group hud-right">
+        <div class="hud-box" id="score-box">
+          <span class="hud-label">INTEL / SCORE</span>
+          <span id="score-val" class="hud-number">00000</span>
+        </div>
+        <div class="hud-box" id="combo-box">
+          <span class="hud-label">COMBO</span>
+          <span id="combo-val" class="hud-number">1.0x</span>
+        </div>
+        <div class="hud-box" id="time-box">
+          <span class="hud-label">TIME</span>
+          <span id="time-val" class="hud-number">00:00</span>
+        </div>
+        <div class="hud-actions">
+          <button id="audio-toggle-btn" class="hud-btn" title="Toggle Sound (M)" aria-label="Toggle Audio">
+            <span id="audio-icon">🔊</span>
+          </button>
+          <button id="pause-btn" class="hud-btn" title="Pause (P / ESC)" aria-label="Pause Game">
+            <span>⏸</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Touch Controls Layer -->
+    <div id="touch-controls">
+      <!-- Virtual Joystick Zone on Left -->
+      <div id="touch-joystick-zone">
+        <div id="joystick-base">
+          <div id="joystick-thumb"></div>
+        </div>
+        <div class="touch-hint">DRAG TO MOVE</div>
+      </div>
+
+      <!-- Action Buttons on Right -->
+      <div id="touch-action-zone">
+        <button id="touch-flare-btn" class="touch-btn">
+          <span class="touch-btn-icon">▲</span>
+          <span class="touch-btn-label">FLARE</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Start / Title Screen Modal -->
+    <div id="start-modal" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-badge">SECTOR 14 • NIGHTFALL</div>
+        <h1 class="game-title">TRENCH FLARE</h1>
+        <p class="flavor-text">
+          Pitch darkness covers No Man’s Land. Heavy mud clings to your boots.
+          Artillery spotters are zeroing your coordinates.
+        </p>
+
+        <div class="instructions-panel">
+          <div class="instruction-row">
+            <span class="key-pill">W A S D</span> / <span class="key-pill">ARROWS</span> / <span class="key-pill">TOUCH DRAG</span>
+            <span class="instruction-desc">Move through the trenches & mud</span>
+          </div>
+          <div class="instruction-row">
+            <span class="key-pill">MOUSE / DRAG</span>
+            <span class="instruction-desc">Aim flashlight vision cone into the dark</span>
+          </div>
+          <div class="instruction-row">
+            <span class="key-pill">SPACE</span> / <span class="key-pill">CLICK</span> / <span class="key-pill">FLARE BTN</span>
+            <span class="instruction-desc">Launch high-altitude magnesium flare</span>
+          </div>
+          <div class="instruction-row highlight-danger">
+            <span class="danger-pill">RED CIRCLE + WHISTLE</span>
+            <span class="instruction-desc">Incoming Mortar! Evacuate circle before detonation!</span>
+          </div>
+          <div class="instruction-row highlight-objective">
+            <span class="item-pill">📦 SUPPLIES</span>
+            <span class="instruction-desc">Gather flare crates, medical dressings, and dispatch satchels</span>
+          </div>
+        </div>
+
+        <button id="start-btn" class="primary-btn">
+          <span>COMMENCE PATROL</span>
+          <span class="btn-subtext">CLICK OR PRESS ENTER</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Pause Screen Modal -->
+    <div id="pause-modal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <h2 class="modal-title">PATROL SUSPENDED</h2>
+        <p class="flavor-text">Standing by in the communications trench.</p>
+        <button id="resume-btn" class="primary-btn">RESUME PATROL</button>
+      </div>
+    </div>
+
+    <!-- Game Over Screen Modal -->
+    <div id="gameover-modal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-badge danger-badge">CASUALTY REPORT</div>
+        <h2 class="modal-title gameover-title">M.I.A. IN NO MAN’S LAND</h2>
+        <p id="gameover-cause" class="flavor-text">Eliminated by heavy mortar shrapnel.</p>
+
+        <div class="stats-panel">
+          <div class="stat-item">
+            <span class="stat-label">TIME SURVIVED</span>
+            <span id="stat-time" class="stat-value">00:00</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">INTEL SECURED</span>
+            <span id="stat-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">MORTARS EVADED</span>
+            <span id="stat-dodged" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">FLARES USED / HIT</span>
+            <span id="stat-flares" class="stat-value">0 / 0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">LONGEST STREAK</span>
+            <span id="stat-streak" class="stat-value">0</span>
+          </div>
+          <div class="stat-item highlight-stat">
+            <span class="stat-label">PERSONAL BEST</span>
+            <span id="stat-highscore" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <button id="restart-btn" class="primary-btn">
+          <span>REPORT AGAIN</span>
+          <span class="btn-subtext">PRESS ENTER OR TAP</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular Scripts -->
+  <script src="input.js"></script>
+  <script src="ui.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
